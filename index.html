@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alizé Car Essaouira</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a local agency that runs like a real rental company — calm, precise, no gimmicks
+   IDEA: the rental search bar every traveller knows, then a clean fleet list with real totals
+   PICTURE: full-bleed Essaouira photo carrying the search panel
+   COLOUR and TYPE: near-black ink, white, one brand blue (swap when the logo arrives); Geist only
+   LAYOUT: header, hero+search, fleet with totals, how it works, conditions, FAQ, footer; checkout sheet */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1014);--alt:light-dark(#f5f6f8,#14181e);--card:light-dark(#ffffff,#171c23);--ink:light-dark(#0e1116,#eef1f5);--mute:light-dark(#5b6470,#9aa4b1);--line:light-dark(#e4e7eb,#262d37);--brand:light-dark(#1546a0,#6f9cf0);--brandInk:light-dark(#ffffff,#0d1014);--ok:#1a8f4c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:600;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+.btn{min-height:46px;border:0;border-radius:8px;padding:10px 20px;font-weight:600;cursor:pointer;background:var(--brand);color:var(--brandInk);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.wa{background:#1fa855;color:#fff}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+.sec{padding:clamp(48px,7vw,96px) 0}.sec h2{font-size:clamp(28px,3.4vw,40px)}.lead{color:var(--mute);margin:10px 0 0;max-width:60ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-seat" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6 8v8M12 8v8M18 8v4H6"/></symbol>
+  <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M4 20h11M5 10h9M14 8l3 2v7a1.5 1.5 0 0 0 3 0V9l-3-3"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M9 11v5M15 11v5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M10.5 13.5 3 11l1.5-1.5 8 1 4-4.5a2 2 0 0 1 3 3l-4.5 4 1 8L15 22.5l-2.5-7.5-3 3V21L8 22.5 6.5 18 2 16.5 3.5 15h3z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.5 3 8 7 9.5 4-1.5 7-5 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<style>
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-inline-end:auto;font-weight:700;font-size:19px;letter-spacing:-.02em}
+.logo img{height:40px;width:auto;display:block}
+.mark{width:34px;height:34px;border-radius:8px;background:var(--brand);color:var(--brandInk);display:grid;place-items:center;font-weight:700;font-size:17px}
+.menu{display:flex;gap:24px}.menu a{color:var(--mute);text-decoration:none;font-weight:500;font-size:15px;padding:10px 0}.menu a:hover{color:var(--ink)}
+.tel{display:flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.lang{display:flex;gap:2px;font-size:14px;font-weight:600}.lang button{background:none;border:0;min-height:44px;min-width:36px;cursor:pointer;color:var(--mute)}.lang button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+@media(max-width:900px){.menu{display:none}}@media(max-width:520px){.tel span{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top" id="logo"><span class="mark" aria-hidden="true">A</span><span id="brand"></span></a>
+  <nav class="menu"><a href="#vehicules" data-i="nFleet"></a><a href="#conditions" data-i="nCond"></a><a href="#faq" data-i="nFaq"></a><a href="#contact" data-i="nContact"></a></nav>
+  <a class="tel" id="telTop"><svg class="ic"><use href="#i-phone"/></svg><span id="telTxt"></span></a>
+  <div class="lang" role="group" aria-label="Langue"><button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button></div>
+</div></header>
+
+<style>
+.hero{position:relative;color:#fff;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,14,24,.78) 0%,rgba(8,14,24,.45) 55%,rgba(8,14,24,.1) 100%)}
+.hero .wrap{padding-top:clamp(56px,9vw,120px);padding-bottom:clamp(28px,4vw,48px)}
+.hero h1{font-size:clamp(34px,5vw,58px);max-width:15ch}
+.hero p{font-size:18px;max-width:44ch;margin:14px 0 clamp(28px,5vw,52px);color:#e7ecf3}
+.search{background:var(--card);color:var(--ink);border-radius:12px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.25);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.1fr) minmax(0,1.1fr) auto;gap:10px;align-items:end}
+.fld{display:grid;gap:4px}.fld>span{font-size:13px;font-weight:500;color:var(--mute)}
+.ctl{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:0 10px;min-height:48px;background:var(--bg)}
+.ctl .ic{color:var(--mute)}.ctl select,.ctl input{border:0;background:transparent;min-height:46px;width:100%;outline:none}
+.ctl:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 20%,transparent)}
+.dt{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:6px}
+.other{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);min-height:32px;cursor:pointer}
+.other input{width:18px;height:18px;accent-color:var(--brand)}
+#dropWrap{display:none}.search.diff #dropWrap{display:grid}
+.search .go{min-height:48px;padding:0 26px}
+.demo{font-size:13px;color:#cfd6e0;margin-top:12px}
+@media(max-width:980px){.search{grid-template-columns:1fr 1fr}.search .go,.search .pl{grid-column:1/-1}}
+@media(max-width:560px){.search{grid-template-columns:1fr}}
+</style>
+<section class="hero" id="top">
+  <img src="img/hero.webp" alt="" width="1000" height="1000" fetchpriority="high">
+  <div class="wrap">
+    <h1 data-i="hT"></h1>
+    <p data-i="hP"></p>
+    <form class="search" id="search" novalidate>
+      <label class="fld pl"><span data-i="sPick"></span><span class="ctl"><svg class="ic"><use href="#i-pin"/></svg><select id="pick"></select></span></label>
+      <div class="fld"><span data-i="sFrom"></span><div class="dt"><span class="ctl"><input type="date" id="sd" aria-label="Date"></span><span class="ctl"><select id="st" aria-label="Heure"></select></span></div></div>
+      <div class="fld"><span data-i="sTo"></span><div class="dt"><span class="ctl"><input type="date" id="ed" aria-label="Date"></span><span class="ctl"><select id="et" aria-label="Heure"></select></span></div></div>
+      <button class="btn go" type="submit"><span data-i="sGo"></span><svg class="ic"><use href="#i-arrow"/></svg></button>
+      <label class="other"><input type="checkbox" id="diff"> <span data-i="sDiff"></span></label>
+      <label class="fld" id="dropWrap" style="grid-column:1/-1"><span data-i="sDrop"></span><span class="ctl"><svg class="ic"><use href="#i-pin"/></svg><select id="drop"></select></span></label>
+    </form>
+    <div class="demo" data-i="demo"></div>
+  </div>
+</section>
+<style>
+.usp{border-bottom:1px solid var(--line)}
+.usp .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.usp div{display:flex;gap:12px;align-items:flex-start;padding:22px 18px 22px 0}
+.usp .ic{width:22px;height:22px;color:var(--brand);margin-top:1px}
+.usp b{display:block;font-weight:600;font-size:15px}.usp small{display:block;color:var(--mute);font-size:14px;line-height:1.4}
+@media(max-width:900px){.usp .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.usp div{padding:16px 10px 16px 0}.usp small{font-size:13px}}
+</style>
+<section class="usp"><div class="wrap">
+  <div><svg class="ic"><use href="#i-plane"/></svg><span><b data-i="u1"></b><small data-i="u1s"></small></span></div>
+  <div><svg class="ic"><use href="#i-clock"/></svg><span><b data-i="u2"></b><small data-i="u2s"></small></span></div>
+  <div><svg class="ic"><use href="#i-shield"/></svg><span><b data-i="u3"></b><small data-i="u3s"></small></span></div>
+  <div><svg class="ic"><use href="#i-check"/></svg><span><b data-i="u4"></b><small data-i="u4s"></small></span></div>
+</div></section>
+
+<style>
+.headrow{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.period{font-size:15px;color:var(--mute)}.period b{color:var(--ink);font-weight:600}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500;font-size:14px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fleet{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,262px),1fr));gap:16px}
+.car{border:1px solid var(--line);border-radius:12px;background:var(--card);display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .2s,border-color .2s}
+.car:hover{border-color:color-mix(in srgb,var(--brand) 40%,var(--line));box-shadow:0 10px 30px rgba(14,17,22,.08)}
+.car .ph{background:radial-gradient(70% 38% at 50% 88%,#d9dee5 0%,rgba(217,222,229,0) 70%),linear-gradient(#f3f5f8,#e9edf2);aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden}.car .ph img{width:100%;height:100%;object-fit:contain;transition:transform .35s ease}.car:hover .ph img{transform:scale(1.035)}
+.car .bd{padding:16px 16px 16px;display:grid;gap:12px;flex:1;border-top:1px solid var(--line)}
+.car .cat{font-size:13px;color:var(--mute);font-weight:500}.car h3{font-size:20px;margin-top:2px}.car h3 small{font-size:14px;color:var(--mute);font-weight:400;letter-spacing:0}
+.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;font-size:14px;color:var(--mute)}.spec span{display:flex;align-items:center;gap:7px}
+.car .ft{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-top:auto;padding-top:12px;border-top:1px dashed var(--line)}
+.pr{line-height:1.25}.pr .d{font-size:14px;color:var(--mute)}.pr .t{font-size:22px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}.pr .n{font-size:13px;color:var(--mute)}
+</style>
+<section class="sec" id="vehicules"><div class="wrap">
+  <div class="headrow">
+    <div><h2 data-i="vT"></h2><p class="period" id="period"></p></div>
+    <div class="tabs" id="tabs" role="toolbar"></div>
+  </div>
+  <div class="fleet" id="fleet"></div>
+</div></section>
+
+<style>
+.how{background:var(--alt)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:28px;counter-reset:s}
+.steps div{border-top:1px solid var(--ink);padding-top:16px}
+.steps h3{font-size:18px;margin-bottom:6px}.steps h3::before{counter-increment:s;content:counter(s) ". ";color:var(--brand)}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.cond{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,64px)}
+.cond dl{margin:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr)}
+.cond dt,.cond dd{padding:14px 0;border-bottom:1px solid var(--line);margin:0}.cond dt{font-weight:600}.cond dd{color:var(--mute)}
+@media(max-width:820px){.cond{grid-template-columns:1fr}}@media(max-width:480px){.cond dl{grid-template-columns:1fr}.cond dt{border:0;padding-bottom:0}}
+.faq details{border-bottom:1px solid var(--line)}.faq summary{list-style:none;cursor:pointer;font-weight:600;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";font-size:22px;font-weight:400;color:var(--mute)}.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 18px;color:var(--mute);max-width:70ch}
+</style>
+<section class="sec how"><div class="wrap">
+  <h2 data-i="howT"></h2>
+  <div class="steps"><div><h3 data-i="s1t"></h3><p data-i="s1p"></p></div><div><h3 data-i="s2t"></h3><p data-i="s2p"></p></div><div><h3 data-i="s3t"></h3><p data-i="s3p"></p></div></div>
+</div></section>
+<section class="sec" id="conditions"><div class="wrap cond">
+  <div><h2 data-i="cT"></h2><p class="lead" data-i="cP"></p></div>
+  <dl id="condList"></dl>
+</div></section>
+<section class="sec faq" id="faq" style="padding-top:0"><div class="wrap" style="max-width:880px">
+  <h2 data-i="qT" style="margin-bottom:12px"></h2>
+  <div id="faqList"></div>
+</div></section>
+
+<style>
+footer{background:#0b0e12;color:#c9d1db;padding:56px 0 28px}
+:root[data-theme=dark] footer{background:#07090c}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer h3{color:#fff;font-size:15px;margin-bottom:12px}footer p{margin:0 0 6px;font-size:15px}footer a{color:#fff}
+footer .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+footer .legal{border-top:1px solid #222a33;margin-top:40px;padding-top:20px;font-size:13px;color:#8692a0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){footer .cols{grid-template-columns:1fr}}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;width:56px;height:56px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);overflow:hidden;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}.fab.on{opacity:1;transform:none;pointer-events:auto}.fab img{width:100%;height:100%;display:block}
+</style>
+<footer id="contact"><div class="wrap">
+  <div class="cols">
+    <div><h3 id="brand2"></h3><p data-i="ftP" style="max-width:40ch"></p>
+      <div class="cta"><a class="btn wa" id="waFoot" target="_blank" rel="noopener"><img src="img/whatsapp.png" alt="" width="22" height="22" style="border-radius:5px"><span>WhatsApp</span></a><a class="btn line" id="mapsLink" target="_blank" rel="noopener" style="color:#fff;box-shadow:inset 0 0 0 1px #39424d" data-i="ftMap"></a></div></div>
+    <div><h3 data-i="ftC"></h3><p id="ftAddr"></p><p><a id="ftTel"></a></p></div>
+    <div><h3 data-i="ftH"></h3><p id="ftHours"></p><p data-i="ftH2"></p></div>
+  </div>
+  <div class="legal"><span>© <span id="yr"></span> <span id="brand3"></span></span><span data-i="demo"></span></div>
+</div></footer>
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="img/whatsapp.png" alt="" width="56" height="56"></a>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:60;display:none}.sheet.open{display:block}
+.sheet .bg{position:absolute;inset:0;background:rgba(8,12,18,.55)}
+.panel{position:absolute;right:0;top:0;bottom:0;width:min(480px,100%);background:var(--bg);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.25)}
+.panel header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line)}
+.panel header h2{font-size:20px}.x{background:none;border:0;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;border-radius:8px}
+.panel .in{overflow:auto;padding:18px 20px;display:grid;gap:18px;flex:1;align-content:start}
+.sel{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:center}.sel img{width:100%;background:linear-gradient(#f3f5f8,#e9edf2);border-radius:8px}
+.sel b{display:block;font-size:17px}.sel small{color:var(--mute);font-size:14px}
+.trip{display:grid;gap:8px;font-size:15px;background:var(--alt);border-radius:10px;padding:12px 14px}.trip div{display:flex;gap:10px}.trip .ic{margin-top:3px;color:var(--mute)}
+.blk h3{font-size:15px;margin-bottom:8px}
+.opt{display:flex;align-items:center;gap:10px;min-height:48px;border:1px solid var(--line);border-radius:8px;padding:0 12px;margin-bottom:6px;cursor:pointer}
+.opt input{width:18px;height:18px;accent-color:var(--brand)}.opt span{flex:1}.opt small{color:var(--mute);white-space:nowrap}
+.inp{display:grid;gap:4px;font-size:14px;font-weight:500;margin-bottom:10px}.inp input{min-height:46px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--bg)}
+.inp input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 20%,transparent)}
+.bill div{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:5px 0;color:var(--mute)}.bill div span:last-child{white-space:nowrap;color:var(--ink)}
+.bill .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:12px;font-size:19px;font-weight:700;color:var(--ink)}
+.panel .bot{padding:14px 20px 18px;border-top:1px solid var(--line);display:grid;gap:8px}
+.note{font-size:13px;color:var(--mute);margin:0}.err{font-size:14px;color:#d23c2a;min-height:1.2em;margin:0}
+.done{display:none;text-align:center;padding:40px 10px}.done .ok{width:56px;height:56px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;margin:0 auto 14px}.done .ok .ic{width:28px;height:28px;stroke-width:2.4}
+.sheet.sent .in,.sheet.sent .bot{display:none}.sheet.sent .done{display:block}
+</style>
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="bg" data-close></div>
+  <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="shT">
+    <header><h2 id="shT" data-i="shT"></h2><button class="x" type="button" data-close aria-label="Fermer"><svg class="ic"><use href="#i-x"/></svg></button></header>
+    <div class="in">
+      <div class="sel" id="shCar"></div>
+      <div class="trip" id="shTrip"></div>
+      <div class="blk"><h3 data-i="shOpt"></h3><div id="shExtras"></div></div>
+      <div class="blk"><h3 data-i="shDrv"></h3>
+        <label class="inp"><span data-i="shName"></span><input id="cName" autocomplete="name"></label>
+        <label class="inp"><span data-i="shPhone"></span><input id="cPhone" type="tel" autocomplete="tel" placeholder="+33 6 12 34 56 78"></label>
+        <label class="inp"><span data-i="shFlight"></span><input id="cFlight" placeholder="AT 1404"></label>
+      </div>
+      <div class="bill" id="shBill"></div>
+    </div>
+    <div class="bot">
+      <p class="err" id="shErr" role="alert"></p>
+      <button class="btn wa" type="button" id="send"><img src="img/whatsapp.png" alt="" width="22" height="22" style="border-radius:5px"><span data-i="shSend"></span></button>
+      <p class="note" data-i="shNote"></p>
+    </div>
+    <div class="done"><div class="ok"><svg class="ic"><use href="#i-check"/></svg></div><h3 data-i="okT" style="font-size:22px;margin-bottom:8px"></h3><p class="note" data-i="okP" style="font-size:15px;margin-bottom:20px"></p><button class="btn line" type="button" data-close data-i="okBtn"></button></div>
+  </aside>
+</div>
+
+<script>
+{
+/* ======================= CONFIG — change only this block for each agency ======================= */
+const CONFIG = {
+  name: "Alizé Car",
+  logo: "",                          // e.g. "img/logo.png" — leave empty to show the letter mark
+  whatsapp: "212600000000",          // international format, no +
+  phoneDisplay: "06 00 00 00 00",
+  address: "Essaouira, Maroc",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Essaouira",
+  hours: { fr: "Ouvert 7j/7, 24h/24", en: "Open 7 days, 24 hours" },
+  since: 2010,
+  currency: "DH",
+  weekDiscount: 10,                  // % off from 7 days
+  deposit: "3 000 – 5 000 DH",
+  minAge: 21, licenceYears: 2,
+  locations: [                       // [FR, EN, fee]
+    ["Aéroport Essaouira-Mogador","Essaouira-Mogador Airport",0],
+    ["Agence Alizé Car","Alizé Car office",0],
+    ["Essaouira centre / Médina","Essaouira centre / Medina",0],
+    ["Livraison à votre hôtel ou riad","Delivery to your hotel or riad",50],
+    ["Aéroport de Marrakech","Marrakech Airport",600]
+  ],
+  extras: [                          // [FR, EN, price per day]
+    ["Siège bébé","Child seat",30],["Conducteur supplémentaire","Additional driver",40],["Assurance tous risques","Full insurance",80]
+  ],
+  // [model, category, gearbox M/A, fuel, seats, bags, price per day, photo]
+  cars: [
+    ["Dacia Logan","eco","M","diesel",5,3,250,"img/logan.webp"],
+    ["Dacia Sandero Stepway","eco","M","diesel",5,2,280,"img/sandero.webp"],
+    ["Renault Clio 5","eco","M","diesel",5,2,300,"img/clio.webp"],
+    ["Dacia Duster","suv","M","diesel",5,3,450,"img/duster.webp"]
+  ]
+};
+/* =============================================================================================== */
+
+const T = {
+fr:{nFleet:"Véhicules",nCond:"Conditions",nFaq:"Questions",nContact:"Contact",
+hT:"Location de voitures à Essaouira",hP:"Récupérez votre voiture à l'aéroport, en ville ou à votre riad. Réservation en ligne, confirmation directe par l'agence.",
+u1:"Remise à l'aéroport",u1s:"Accueil à l'arrivée de votre vol",u2:"Ouvert 7j/7",u2s:"Joignable 24h/24 sur WhatsApp",u3:"Sans paiement en ligne",u3s:"Vous payez à la remise des clés",u4:"Agence locale",u4s:"Une équipe sur place à Essaouira",
+sPick:"Lieu de prise en charge",sFrom:"Départ",sTo:"Retour",sGo:"Voir les voitures",sDiff:"Restituer dans un autre lieu",sDrop:"Lieu de restitution",
+demo:"Agence fictive — site de démonstration.",
+vT:"Nos véhicules",periodTxt:"Prix pour {n} du {a} au {b}",day:"jour",days:"jours",perDay:"/ jour",totalFor:"total, {n}",all:"Tous",eco:"Citadines",suv:"SUV",auto:"Automatiques",catEco:"Citadine",catSuv:"SUV",
+M:"Manuelle",A:"Automatique",diesel:"Diesel",essence:"Essence",seats:"places",bags:"bagages",ac:"Climatisation",similar:"ou similaire",book:"Réserver",
+howT:"Comment ça marche",s1t:"Choisissez votre voiture",s1p:"Indiquez vos dates et le lieu de prise en charge, le prix total s'affiche directement.",s2t:"Envoyez votre demande",s2p:"Votre demande arrive sur le WhatsApp de l'agence, avec toutes les informations.",s3t:"Récupérez les clés",s3p:"L'agence confirme et vous attend à l'aéroport, en ville ou à votre hébergement.",
+cT:"Conditions de location",cP:"Les points essentiels avant de réserver. Pour toute question, écrivez-nous sur WhatsApp.",
+cond:[["Âge minimum","{age} ans, permis depuis {lic} ans"],["Documents","Permis de conduire et passeport ou carte d'identité"],["Caution","{dep} selon le véhicule, restituée au retour"],["Paiement","À la remise des clés, sans paiement en ligne"],["Kilométrage","Illimité"],["Carburant","Rendu au même niveau qu'au départ"],["Réduction","−{disc} % à partir de 7 jours"]],
+qT:"Questions fréquentes",
+faq:[["Mon vol est en retard, que se passe-t-il ?","Indiquez votre numéro de vol lors de la réservation : l'agence suit votre arrivée et vous attend."],["Puis-je rendre la voiture à Marrakech ?","Oui. Cochez « Restituer dans un autre lieu » et choisissez l'aéroport de Marrakech. Des frais de retour s'appliquent."],["Ma réservation est-elle confirmée tout de suite ?","Votre demande part sur le WhatsApp de l'agence, qui vous confirme la disponibilité du véhicule."],["Puis-je annuler ?","Oui, prévenez l'agence sur WhatsApp. Rien n'est payé avant la remise des clés."]],
+ftP:"Agence de location de voitures à Essaouira, près de l'aéroport d'Essaouira-Mogador.",ftMap:"Itinéraire",ftC:"Contact",ftH:"Horaires",ftH2:"Accueil à l'aéroport sur rendez-vous",
+shT:"Votre réservation",shOpt:"Options",shDrv:"Conducteur principal",shName:"Nom complet",shPhone:"Téléphone / WhatsApp",shFlight:"Numéro de vol (optionnel)",
+shSend:"Envoyer la demande sur WhatsApp",shNote:"La réservation est confirmée par l'agence sur WhatsApp. Paiement à la remise des clés.",
+rental:"Location",discount:"Réduction 7 jours et plus",delivery:"Frais de livraison / retour",total:"Total",
+errName:"Indiquez votre nom.",errDates:"La date de retour doit être après la date de départ.",
+okT:"Demande prête",okP:"WhatsApp s'est ouvert avec votre demande. Appuyez sur Envoyer : l'agence vous confirme rapidement.",okBtn:"Fermer",
+hello:"Bonjour, j'ai une question concernant la location d'une voiture.",
+msg:{hi:"Bonjour {name}, je souhaite réserver un véhicule.",car:"Véhicule",from:"Départ",to:"Retour",dur:"Durée",ext:"Options",tot:"Total estimé",nm:"Nom",ph:"Téléphone",fl:"Vol"}},
+en:{nFleet:"Vehicles",nCond:"Conditions",nFaq:"FAQ",nContact:"Contact",
+hT:"Car rental in Essaouira",hP:"Pick up your car at the airport, in town or at your riad. Book online, confirmed directly by the agency.",
+u1:"Airport handover",u1s:"We meet you when you land",u2:"Open 7 days",u2s:"Reachable 24/7 on WhatsApp",u3:"No online payment",u3s:"Pay when you collect the keys",u4:"Local agency",u4s:"A local team in Essaouira",
+sPick:"Pick-up location",sFrom:"Pick-up",sTo:"Return",sGo:"Show cars",sDiff:"Return to a different location",sDrop:"Return location",
+demo:"Fictional agency — demo website.",
+vT:"Our vehicles",periodTxt:"Prices for {n}, {a} to {b}",day:"day",days:"days",perDay:"/ day",totalFor:"total, {n}",all:"All",eco:"Compact",suv:"SUV",auto:"Automatic",catEco:"Compact",catSuv:"SUV",
+M:"Manual",A:"Automatic",diesel:"Diesel",essence:"Petrol",seats:"seats",bags:"bags",ac:"Air conditioning",similar:"or similar",book:"Book",
+howT:"How it works",s1t:"Choose your car",s1p:"Enter your dates and pick-up place; the total price shows straight away.",s2t:"Send your request",s2p:"Your request arrives on the agency's WhatsApp with every detail.",s3t:"Collect the keys",s3p:"The agency confirms and meets you at the airport, in town or at your accommodation.",
+cT:"Rental conditions",cP:"The essentials before you book. Any question? Message us on WhatsApp.",
+cond:[["Minimum age","{age} years, licence held for {lic} years"],["Documents","Driving licence and passport or ID card"],["Deposit","{dep} depending on the car, returned at drop-off"],["Payment","When you collect the keys, no online payment"],["Mileage","Unlimited"],["Fuel","Return at the same level as pick-up"],["Discount","−{disc}% from 7 days"]],
+qT:"Frequently asked questions",
+faq:[["My flight is late — what happens?","Add your flight number when booking: the agency follows your arrival and waits for you."],["Can I return the car in Marrakech?","Yes. Tick “Return to a different location” and choose Marrakech Airport. A return fee applies."],["Is my booking confirmed straight away?","Your request goes to the agency's WhatsApp, and they confirm the car is available."],["Can I cancel?","Yes, just tell the agency on WhatsApp. Nothing is paid before you collect the keys."]],
+ftP:"Car rental agency in Essaouira, close to Essaouira-Mogador Airport.",ftMap:"Directions",ftC:"Contact",ftH:"Opening hours",ftH2:"Airport meet & greet by appointment",
+shT:"Your booking",shOpt:"Extras",shDrv:"Main driver",shName:"Full name",shPhone:"Phone / WhatsApp",shFlight:"Flight number (optional)",
+shSend:"Send request on WhatsApp",shNote:"The agency confirms your booking on WhatsApp. Pay when you collect the keys.",
+rental:"Rental",discount:"7+ days discount",delivery:"Delivery / return fee",total:"Total",
+errName:"Enter your name.",errDates:"The return date must be after the pick-up date.",
+okT:"Request ready",okP:"WhatsApp opened with your request. Tap Send: the agency will confirm shortly.",okBtn:"Close",
+hello:"Hello, I have a question about renting a car.",
+msg:{hi:"Hello {name}, I would like to book a car.",car:"Car",from:"Pick-up",to:"Return",dur:"Duration",ext:"Extras",tot:"Estimated total",nm:"Name",ph:"Phone",fl:"Flight"}}
+};
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => Math.round(n).toLocaleString("fr-FR").replace(/ | /g," ") + " " + CONFIG.currency;
+const wa = t => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(t);
+const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? "");
+let lang = "fr"; try { lang = localStorage.getItem("lang") || ((navigator.language || "fr").startsWith("en") ? "en" : "fr"); } catch (e) {}
+let tab = "all", chosen = null;
+const L = () => T[lang];
+const locName = i => CONFIG.locations[i][lang === "fr" ? 0 : 1];
+
+// times & dates
+const times = []; for (let m = 6*60; m <= 23*60; m += 30) times.push(String(Math.floor(m/60)).padStart(2,"0") + ":" + String(m%60).padStart(2,"0"));
+$("#st").innerHTML = $("#et").innerHTML = times.map(t => `<option>${t}</option>`).join("");
+$("#st").value = "10:00"; $("#et").value = "10:00";
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const now = new Date(), add = n => new Date(now.getFullYear(), now.getMonth(), now.getDate() + n);
+$("#sd").min = $("#ed").min = iso(now); $("#sd").value = iso(add(1)); $("#ed").value = iso(add(5));
+const parse = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const fmtDate = s => parse(s).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { weekday:"short", day:"numeric", month:"short" });
+
+function days(){
+  const s = $("#sd").value, e = $("#ed").value; if (!s || !e) return 0;
+  let n = Math.round((parse(e) - parse(s)) / 864e5);
+  if ($("#et").value > $("#st").value) n += 1;       // late return = one more day
+  return n;
+}
+const dropIdx = () => $("#diff").checked ? +$("#drop").value : +$("#pick").value;
+function price(car, extrasIdx){
+  const n = days(), base = car[6] * n, disc = n >= 7 ? base * CONFIG.weekDiscount / 100 : 0;
+  const ex = (extrasIdx || []).map(i => CONFIG.extras[i]), exTot = ex.reduce((a, x) => a + x[2] * n, 0);
+  const fees = CONFIG.locations[+$("#pick").value][2] + CONFIG.locations[dropIdx()][2];
+  return { n, base, disc, ex, exTot, fees, total: base - disc + exTot + fees };
+}
+const dayWord = n => n + " " + (n > 1 ? L().days : L().day);
+
+function text(){
+  document.documentElement.lang = lang;
+  $$("[data-i]").forEach(el => { const v = L()[el.dataset.i]; if (typeof v === "string") el.textContent = v; });
+  $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  const opts = CONFIG.locations.map((l, i) => `<option value="${i}">${esc(lang === "fr" ? l[0] : l[1])}${l[2] ? " (+" + money(l[2]) + ")" : ""}</option>`).join("");
+  const p = $("#pick").value, d = $("#drop").value;
+  $("#pick").innerHTML = opts; $("#drop").innerHTML = opts;
+  $("#pick").value = p || "0"; $("#drop").value = d || "0";
+  const vars = { age: CONFIG.minAge, lic: CONFIG.licenceYears, dep: CONFIG.deposit, disc: CONFIG.weekDiscount };
+  $("#condList").innerHTML = L().cond.map(c => `<dt>${esc(c[0])}</dt><dd>${esc(fill(c[1], vars))}</dd>`).join("");
+  $("#faqList").innerHTML = L().faq.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("");
+  $("#ftHours").textContent = CONFIG.hours[lang];
+}
+function tabs(){
+  const list = ["all","eco","suv","auto"].filter(k => k === "all" || (k === "auto" ? CONFIG.cars.some(c => c[2] === "A") : CONFIG.cars.some(c => c[1] === k)));
+  $("#tabs").innerHTML = list.length > 2 ? list.map(k => `<button type="button" data-tab="${k}" aria-pressed="${k === tab}">${esc(L()[k])}</button>`).join("") : "";
+}
+function fleet(){
+  const n = days(), ok = n >= 1;
+  $("#period").textContent = ok ? fill(L().periodTxt, { n: dayWord(n), a: fmtDate($("#sd").value), b: fmtDate($("#ed").value) }) : L().errDates;
+  const list = CONFIG.cars.map((c, i) => [c, i]).filter(([c]) => tab === "all" || (tab === "auto" ? c[2] === "A" : c[1] === tab));
+  $("#fleet").innerHTML = list.map(([c, i]) => {
+    const p = ok ? price(c) : null;
+    return `<article class="car"><div class="ph"><img src="${esc(c[7])}" alt="${esc(c[0])}" loading="lazy" width="720" height="450"></div><div class="bd">
+      <div><div class="cat">${esc(c[1] === "suv" ? L().catSuv : L().catEco)}</div><h3>${esc(c[0])} <small>${esc(L().similar)}</small></h3></div>
+      <div class="spec"><span><svg class="ic"><use href="#i-seat"/></svg>${c[4]} ${esc(L().seats)}</span><span><svg class="ic"><use href="#i-gear"/></svg>${esc(L()[c[2]])}</span>
+      <span><svg class="ic"><use href="#i-bag"/></svg>${c[5]} ${esc(L().bags)}</span><span><svg class="ic"><use href="#i-fuel"/></svg>${esc(L()[c[3]])}</span>
+      <span><svg class="ic"><use href="#i-snow"/></svg>${esc(L().ac)}</span></div>
+      <div class="ft"><div class="pr"><div class="d">${money(c[6])} ${esc(L().perDay)}</div>${p ? `<div class="t">${money(p.total)}</div><div class="n">${esc(fill(L().totalFor, { n: dayWord(p.n) }))}</div>` : ""}</div>
+      <button class="btn" type="button" data-book="${i}" ${ok ? "" : "disabled"}>${esc(L().book)}</button></div></div></article>`;
+  }).join("");
+}
+const picked = () => $$("#shExtras input:checked").map(x => +x.value);
+function sheetBody(){
+  const c = CONFIG.cars[chosen], p = price(c, picked());
+  $("#shCar").innerHTML = `<img src="${esc(c[7])}" alt=""><div><b>${esc(c[0])}</b><small>${esc(L().similar)} · ${esc(L()[c[2]])} · ${c[4]} ${esc(L().seats)}</small></div>`;
+  $("#shTrip").innerHTML = `<div><svg class="ic"><use href="#i-pin"/></svg><span><b>${esc(L().sFrom)}</b> · ${esc(fmtDate($("#sd").value))} ${esc($("#st").value)}<br>${esc(locName(+$("#pick").value))}</span></div>
+    <div><svg class="ic"><use href="#i-pin"/></svg><span><b>${esc(L().sTo)}</b> · ${esc(fmtDate($("#ed").value))} ${esc($("#et").value)}<br>${esc(locName(dropIdx()))}</span></div>`;
+  let b = `<div><span>${esc(L().rental)} · ${esc(dayWord(p.n))}</span><span>${money(p.base)}</span></div>`;
+  if (p.disc) b += `<div><span>${esc(L().discount)}</span><span>−${money(p.disc)}</span></div>`;
+  p.ex.forEach(x => b += `<div><span>${esc(lang === "fr" ? x[0] : x[1])}</span><span>${money(x[2] * p.n)}</span></div>`);
+  if (p.fees) b += `<div><span>${esc(L().delivery)}</span><span>${money(p.fees)}</span></div>`;
+  b += `<div class="tot"><span>${esc(L().total)}</span><span>${money(p.total)}</span></div>`;
+  $("#shBill").innerHTML = b;
+}
+function openSheet(i){
+  chosen = i; const keep = picked();
+  $("#shExtras").innerHTML = CONFIG.extras.map((x, k) => `<label class="opt"><input type="checkbox" value="${k}" ${keep.includes(k) ? "checked" : ""}><span>${esc(lang === "fr" ? x[0] : x[1])}</span><small>+${money(x[2])} ${esc(L().perDay)}</small></label>`).join("");
+  sheetBody(); $("#shErr").textContent = "";
+  const s = $("#sheet"); s.classList.remove("sent"); s.classList.add("open"); s.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden"; $("#cName").focus();
+}
+function closeSheet(){ const s = $("#sheet"); s.classList.remove("open", "sent"); s.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; }
+function message(){
+  const c = CONFIG.cars[chosen], p = price(c, picked()), m = L().msg, line = (k, v) => `${k} : ${v}\n`;
+  let t = fill(m.hi, { name: CONFIG.name }) + "\n\n"
+    + line(m.car, c[0])
+    + line(m.from, `${fmtDate($("#sd").value)} ${$("#st").value} — ${locName(+$("#pick").value)}`)
+    + line(m.to, `${fmtDate($("#ed").value)} ${$("#et").value} — ${locName(dropIdx())}`)
+    + line(m.dur, dayWord(p.n));
+  if (p.ex.length) t += line(m.ext, p.ex.map(x => lang === "fr" ? x[0] : x[1]).join(", "));
+  t += line(m.tot, money(p.total)) + "\n" + line(m.nm, $("#cName").value.trim());
+  const ph = $("#cPhone").value.trim(), fl = $("#cFlight").value.trim();
+  if (ph) t += line(m.ph, ph); if (fl) t += line(m.fl, fl);
+  return t.trim();
+}
+function render(){ text(); tabs(); fleet(); if ($("#sheet").classList.contains("open")) sheetBody(); }
+
+// static bits
+const brand = CONFIG.name; $("#brand").textContent = brand; $("#brand2").textContent = brand; $("#brand3").textContent = brand;
+if (CONFIG.logo) $("#logo").innerHTML = `<img src="${esc(CONFIG.logo)}" alt="${esc(brand)}">`;
+$("#telTxt").textContent = CONFIG.phoneDisplay; $("#telTop").href = "tel:+" + CONFIG.whatsapp;
+$("#ftTel").textContent = CONFIG.phoneDisplay; $("#ftTel").href = "tel:+" + CONFIG.whatsapp;
+$("#ftAddr").textContent = CONFIG.address; $("#mapsLink").href = CONFIG.mapsUrl;
+$("#yr").textContent = now.getFullYear();
+const setHello = () => { const h = wa(L().hello); $("#fab").href = h; $("#waFoot").href = h; };
+
+// events
+document.addEventListener("click", e => {
+  const t = e.target.closest("button, [data-close]"); if (!t) return;
+  if (t.dataset.lang) { lang = t.dataset.lang; try { localStorage.setItem("lang", lang); } catch (err) {} render(); setHello(); }
+  if (t.dataset.tab) { tab = t.dataset.tab; tabs(); fleet(); }
+  if (t.dataset.book) openSheet(+t.dataset.book);
+  if (t.hasAttribute("data-close")) closeSheet();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#sheet").classList.contains("open")) closeSheet(); });
+$("#diff").addEventListener("change", () => { $("#search").classList.toggle("diff", $("#diff").checked); fleet(); });
+$("#search").addEventListener("change", () => { if ($("#ed").value < $("#sd").value) $("#ed").value = $("#sd").value; fleet(); });
+$("#search").addEventListener("submit", e => { e.preventDefault(); fleet(); $("#vehicules").scrollIntoView(); });
+$("#shExtras").addEventListener("change", sheetBody);
+$("#send").addEventListener("click", () => {
+  if (days() < 1) { $("#shErr").textContent = L().errDates; return; }
+  if (!$("#cName").value.trim()) { $("#shErr").textContent = L().errName; $("#cName").focus(); return; }
+  const a = document.createElement("a"); a.href = wa(message()); a.target = "_blank"; a.rel = "noopener";
+  document.body.appendChild(a); a.click(); a.remove();
+  $("#sheet").classList.add("sent");
+});
+
+render(); setHello();
+const fab = $("#fab"), onScroll = () => fab.classList.toggle("on", scrollY > innerHeight * .7);
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+}
+</script>
+</body>
+</html>
